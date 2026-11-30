@@ -19,7 +19,8 @@ from (values
     ('Mateo Díaz',     'mateo.diaz@soporteya.co',     'TECNICO',     'Tecnología'),
     ('Ana Pérez',      'ana.perez@soporteya.co',      'SOLICITANTE', 'Contabilidad'),
     ('Jorge Herrera',  'jorge.herrera@soporteya.co',  'SOLICITANTE', 'Comercial'),
-    ('Paola Martínez', 'paola.martinez@soporteya.co', 'SOLICITANTE', 'Talento Humano')) as v (nombre, email, rol, area)
+    ('Paola Martínez', 'paola.martinez@soporteya.co', 'SOLICITANTE', 'Talento Humano')
+) as v (nombre, email, rol, area)
 join area a on a.nombre = v.area;
 
 insert into usuario_categoria (usuario_id, categoria_id)
@@ -27,7 +28,8 @@ select u.id, c.id
 from (values
     ('carlos.ruiz@soporteya.co', 'Hardware'), ('carlos.ruiz@soporteya.co', 'Impresoras'),
     ('diana.torres@soporteya.co', 'Software'), ('diana.torres@soporteya.co', 'Accesos y contraseñas'),
-    ('mateo.diaz@soporteya.co', 'Red e internet'), ('mateo.diaz@soporteya.co', 'Hardware')) as v (email, categoria)
+    ('mateo.diaz@soporteya.co', 'Red e internet'), ('mateo.diaz@soporteya.co', 'Hardware')
+) as v (email, categoria)
 join usuario u on u.email = v.email
 join categoria c on c.nombre = v.categoria;
 
@@ -56,7 +58,8 @@ from (values
     (7, 'La pantalla se ve amarilla', 'El monitor muestra todo con un tono amarillo desde que lo movieron.',
         'MEDIA', 'CERRADO', 50, 24, 30, 'paola.martinez@soporteya.co', 'carlos.ruiz@soporteya.co', 'Hardware'),
     (8, 'No funciona la VPN desde la casa', 'Al conectarme desde la casa sale error de autenticación.',
-        'ALTA', 'EN_CURSO', 12, 8, null, 'jorge.herrera@soporteya.co', 'mateo.diaz@soporteya.co', 'Red e internet')) as v (n, asunto, descripcion, prioridad, estado, hace, limite, resuelto_en, solicitante, tecnico, categoria)
+        'ALTA', 'EN_CURSO', 12, 8, null, 'jorge.herrera@soporteya.co', 'mateo.diaz@soporteya.co', 'Red e internet')
+) as v (n, asunto, descripcion, prioridad, estado, hace, limite, resuelto_en, solicitante, tecnico, categoria)
 join usuario s on s.email = v.solicitante
 left join usuario t on t.email = v.tecnico
 join categoria c on c.nombre = v.categoria

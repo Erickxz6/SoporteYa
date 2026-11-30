@@ -9,10 +9,10 @@ import co.edu.sena.adso.soporteya.model.Ticket;
 
 // Todo lo que muestra la página de un ticket, incluidos sus comentarios
 public record TicketDetalleDTO(Long id, String codigo, String asunto, String descripcion, EstadoTicket estado,
-        Prioridad prioridad, String categoria, String solicitante, String solicitanteEmail,
-        String area, String tecnico, String tecnicoEmail, LocalDateTime fechaCreacion,
-        LocalDateTime fechaLimite, LocalDateTime fechaResolucion, boolean vencido,
-        List<ComentarioDTO> comentarios) {
+                               Prioridad prioridad, String categoria, String solicitante, String solicitanteEmail,
+                               String area, String tecnico, String tecnicoEmail, LocalDateTime fechaCreacion,
+                               LocalDateTime fechaLimite, LocalDateTime fechaResolucion, boolean vencido,
+                               List<ComentarioDTO> comentarios) {
 
     public static TicketDetalleDTO from(Ticket t, List<ComentarioDTO> comentarios) {
         var s = t.getSolicitante();

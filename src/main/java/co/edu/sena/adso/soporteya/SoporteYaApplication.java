@@ -4,10 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class SoporteyaApplication {
+public class SoporteYaApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(SoporteyaApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(SoporteYaApplication.class, args);
+    }
 }

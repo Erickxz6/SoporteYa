@@ -1,19 +1,39 @@
-# SoporteYa
+# SoporteYa · Mesa de ayuda de TI
 
-Mesa de ayuda para el soporte técnico interno: tickets por prioridad, categorization por área, tablero para técnicos e indicadores para coordinación.
+Proyecto guía del programa ADSO (SENA, ficha 3230489). Los funcionarios de una empresa reportan fallas de tecnología y los técnicos las atienden con tiempos de respuesta medidos.
 
 ## Cómo ejecutarlo
 
 ### Con Docker (recomendado)
 
-    cp .env.example .env        # y cambie las claves
-    docker compose up --build
+```bash
+cp .env.example .env        # y cambie las claves
+docker compose up --build
+```
 
 ### En la máquina virtual, sin Docker
 
-    sudo -u postgres psql -c "CREATE DATABASE soporteya OWNER adso;"
-    cp .env.example .env        # y cambie las claves
-    set -a; source .env; set +a
-    ./mvnw spring-boot:run
+```bash
+sudo -u postgres psql -c "CREATE DATABASE soporteya OWNER adso;"
+export DB_PASSWORD=su_clave
+export JWT_SECRETO=$(openssl rand -base64 48)
+./mvnw spring-boot:run
+```
 
-Abra http://localhost:8080 · usuario de prueba: laura.gomez@soporteya.co · contraseña: Soporte2026
+Abra http://localhost:8080 · usuarios de prueba con la contraseña `Soporte2026`:
+
+| Correo | Rol |
+|---|---|
+| laura.gomez@soporteya.co | Coordinadora |
+| carlos.ruiz@soporteya.co | Técnico (Hardware, Impresoras) |
+| diana.torres@soporteya.co | Técnica (Software, Accesos) |
+| mateo.diaz@soporteya.co | Técnico (Red, Hardware) |
+| ana.perez@soporteya.co | Solicitante |
+
+## Equipo
+
+| Integrante | Rol en Scrum | Módulo |
+|---|---|---|
+| (nombre) | Dueño del producto | Tickets |
+| (nombre) | Scrum Master | Tablero técnico |
+| (nombre) | Desarrollo | Administración |
